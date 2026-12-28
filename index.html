@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Web's Book: documentação</title>
+<style>
+:root{color-scheme:light dark;--bg:#fdfcf9;--ink:#1d2327;--mute:#545d63;--line:#d6d9d6;--acc:#1f5673;--soft:#eef0ee}
+@media (prefers-color-scheme:dark){:root{--bg:#1a1f23;--ink:#e8e6e1;--mute:#a7b0b5;--line:#343c42;--acc:#8cc4e0;--soft:#111417}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif;padding-right:22px}
+.borda{position:fixed;top:0;bottom:0;right:0;display:flex;gap:2px}.borda i{width:2px}
+header{display:flex;flex-wrap:wrap;gap:4px 16px;padding:14px 20px;border-bottom:1px solid var(--line)}
+header strong{font:600 20px Georgia,serif;width:100%}
+a{color:var(--acc)}
+header a{text-decoration:none;padding:4px 0}
+header a[aria-current]{font-weight:700;border-bottom:2px solid var(--acc)}
+main{max-width:760px;margin:0 auto;padding:16px 20px 64px;overflow-wrap:break-word}
+h1,h2,h3{font-family:Georgia,serif;line-height:1.3}
+table{border-collapse:collapse;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+pre{background:var(--soft);padding:12px;border-radius:8px;overflow-x:auto;font-size:14px}
+code{font-size:.92em}
+</style>
+</head>
+<body>
+<div class="borda" aria-hidden="true"><i style="background:#1f5673"></i><i style="background:#5b3a6e"></i><i style="background:#2f5d46"></i><i style="background:#9a2f52"></i><i style="background:#0e6666"></i><i style="background:#855300"></i></div>
+<header><strong>Web's Book: documentação</strong></header>
+<main aria-live="polite">Carregando…</main>
+<script src="site/marked.min.js"></script>
+<script src="site/purify.min.js"></script>
+<script>
+const MENU = [['README.md','Início'],['PRD.md','Produto'],['TELAS.md','Telas'],['ARQUITETURA.md','Arquitetura'],
+  ['API.md','API'],['openapi.yaml','Contrato'],['PLANO.md','Plano'],['EQUIPES.md','Equipes'],['TESTES.md','Testes'],
+  ['comunicacao/README.md','Comunicação'],['PASSO-A-PASSO.md','Passo a passo'],['CONTRIBUINDO.md','Contribuindo']];
+const REPO = 'https://github.com/andrericao/Web-s-Book-Docs/tree/main/';
+const header = document.querySelector('header'), main = document.querySelector('main');
+for (const [arquivo, nome] of MENU) {
+  const a = document.createElement('a'); a.href = '#' + arquivo; a.textContent = nome; header.append(a);
+}
+async function abrir() {
+  const arquivo = location.hash.slice(1) || 'README.md';
+  header.querySelectorAll('a').forEach(a => a.toggleAttribute('aria-current', a.hash === '#' + arquivo));
+  try {
+    if (!/^[\w\-\/]+\.(md|yaml)$/.test(arquivo)) throw 0;
+    const r = await fetch(arquivo, { cache: 'no-cache' });
+    if (!r.ok || (r.headers.get('content-type') || '').includes('text/html')) throw 0;
+    const texto = await r.text();
+    if (arquivo.endsWith('.yaml')) {
+      const pre = document.createElement('pre'); pre.textContent = texto; main.replaceChildren(pre);
+    } else {
+      main.innerHTML = DOMPurify.sanitize(marked.parse(texto));
+      // links relativos entre documentos passam a abrir aqui mesmo
+      for (const a of main.querySelectorAll('a[href]')) {
+        const h = a.getAttribute('href');
+        if (/^([a-z]+:|#)/i.test(h)) continue;
+        const alvo = new URL(h, new URL(arquivo, 'http://x/')).pathname.slice(1);
+        a.href = /\.(md|yaml)$/.test(alvo) ? '#' + alvo : REPO + alvo;
+      }
+    }
+  } catch { main.textContent = 'Documento não encontrado.'; }
+  window.scrollTo(0, 0);
+}
+addEventListener('hashchange', abrir);
+abrir();
+</script>
+</body>
+</html>
