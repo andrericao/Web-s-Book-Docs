@@ -12,7 +12,7 @@ O app é livre: aberto a todos, inclusive menores, com proteção extra.
 |---|---|---|---|
 | 1 | Idade | Definido | Sem idade mínima. Menores têm proteção extra (seção abaixo) |
 | 2 | Autores e revisores | Definido | Quem escreve é o autor; quem corrige é o revisor |
-| 3 | Domínio próprio | Aprovado | `app.seudominio` e `api.seudominio`, com proteção contra CSRF |
+| 3 | Domínio próprio | Aprovado | Domínio a criar na Cloudflare, com `app.` e `api.` e proteção contra CSRF |
 | 4 | Moderação | Aprovado | Pronta antes de abrir a publicação ao público |
 | 5 | Licenças | Aprovado | Uso livre com crédito obrigatório. Código: AGPL-3.0 com termo de atribuição (seção 7(b)). Textos: CC BY 4.0 |
 | 6 | Excluir conta | Proposta | Apagar os dados pessoais; o autor escolhe entre remover os textos ou mantê-los como "Anônimo" |
@@ -63,19 +63,19 @@ O app é livre: aberto a todos, inclusive menores, com proteção extra.
 
 **A definir:** percentual de cada um, forma de medir a participação, se a ajuda personalizada é paga, pagamento e impostos, e regras do Google AdSense.
 
-## 2. Regras dos selos (proposta)
+## 2. Selos: quem determina são as pessoas
 
-Os números são um ponto de partida, para ajustar com o uso.
+Ninguém da plataforma fixa nota mínima nem decide o que vale. O selo apenas mostra o que as pessoas fizeram, com o número delas. **(leitura do orquestrador, a confirmar)**
 
-| Selo | Critério | Quem atribui |
+| Selo | Aparece quando | Mostra |
 |---|---|---|
-| Vivência | Toda experiência publicada | Automático |
-| Testado | **(a confirmar)** Pelo menos 5 assinaturas "Assino embaixo" e média de 4 estrelas | Automático |
-| Validado | 1 profissional verificado confirma, com fonte | Profissional |
-| Consenso | 3 profissionais confirmam, com fontes, sem contestação aberta | Moderação |
-| Contestado | Profissional aponta risco, ou **(a confirmar)** muitas notas de 1 ou 2 estrelas | Automático ou moderação |
+| Vivência | A experiência é publicada | quem viveu |
+| Testado | Alguém assina "Assino embaixo" | quantas pessoas assinaram e a média de estrelas |
+| Validado | Um profissional verificado confirma, com fonte | quem confirmou |
+| Consenso | Mais de um profissional confirma e ninguém contesta | quantos confirmaram |
+| Contestado | Alguém contesta, explicando o motivo | quantas pessoas contestaram |
 
-"Contestado" aparece junto dos outros selos, sem escondê-los.
+"Contestado" aparece junto dos outros selos, sem escondê-los. A moderação age só sobre abuso denunciado, não sobre a opinião.
 
 ## 3. Modelo de dados inicial
 

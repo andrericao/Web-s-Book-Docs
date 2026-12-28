@@ -1,6 +1,6 @@
 # Como front e back se comunicam
 
-Versão 0.1, **proposta**. O detalhe de cada caminho está em [`openapi.yaml`](openapi.yaml). Ainda não há código em nenhum dos dois lados.
+Versão 0.1, **proposta**. `seudominio` é provisório: o domínio será criado na Cloudflare. O detalhe de cada caminho está em [`openapi.yaml`](openapi.yaml). Ainda não há código em nenhum dos dois lados.
 
 ## Endereços
 

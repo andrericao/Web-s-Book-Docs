@@ -122,7 +122,7 @@ O desenho das telas está em [TELAS](TELAS.md).
 - **RN04** Menor aparece anônimo, não participa da receita, não recebe pedidos de ajuda e não vê anúncio baseado em perfil **(proposta)**.
 - **RN05** Anônimo para o público, identificado para a moderação.
 - **RN06** Temas delicados mostram onde buscar ajuda e não têm anúncios **(proposta)**.
-- **RN07** Selos: Vivência, Testado, Validado, Consenso e Contestado.
+- **RN07** Selos: Vivência, Testado, Validado, Consenso e Contestado. Quem determina são as pessoas: não há nota mínima (ver [PLANO](PLANO.md)).
 - **RN08** Quem vende algo ligado ao tema declara o interesse.
 - **RN09** Texto publicado usa CC BY 4.0; o código usa AGPL-3.0 com termo de atribuição.
 
@@ -132,7 +132,6 @@ O desenho das telas está em [TELAS](TELAS.md).
 2. As experiências serão traduzidas?
 3. Logotipo.
 4. Parecer jurídico sobre menores, publicidade e pagamentos.
-5. Sem "Não funcionou", confirmar os critérios dos selos Testado e Contestado (ver [PLANO](PLANO.md)).
-6. Fotos dos temas, no lugar dos desenhos.
-7. Abas de tema na leitura: só ao tocar (como está) ou sempre visíveis.
-8. Onde ficam a busca e as experiências recentes, hoje abaixo das colunas na aba "Livro".
+5. Fotos dos temas, no lugar dos desenhos.
+6. Abas de tema na leitura: só ao tocar (como está) ou sempre visíveis.
+7. Onde ficam a busca e as experiências recentes, hoje abaixo das colunas na aba "Livro".

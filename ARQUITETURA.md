@@ -61,7 +61,7 @@ Começar como **monólito modular**: um só serviço, um módulo por contexto. U
 
 ## Back-end
 
-Java 21, Spring Boot 3.5, PostgreSQL, Liquibase, MapStruct, Lombok, Caffeine, ShedLock, springdoc e armazenamento S3.
+Java 21, Spring Boot 3.5, Maven, PostgreSQL, Liquibase, MapStruct, Lombok, Caffeine, ShedLock, springdoc e armazenamento S3.
 
 ```
 Web-s-Book-Backend/src/main/java/br/com/websbook/
