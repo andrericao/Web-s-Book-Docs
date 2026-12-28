@@ -129,6 +129,7 @@ O desenho das telas está em [TELAS](TELAS.md).
 - **RN07** Selos: Vivência, Testado, Validado, Consenso e Contestado. Quem determina são as pessoas: não há nota mínima (ver [PLANO](PLANO.md)).
 - **RN08** Quem vende algo ligado ao tema declara o interesse.
 - **RN09** Texto publicado usa CC BY 4.0; o código usa AGPL-3.0 com termo de atribuição.
+- **RN10** As histórias de exemplo, sempre identificadas como exemplo, vão para a produção. O dono do produto decide quando retirá-las, ao achar que já há histórias suficientes.
 
 ## Em aberto
 

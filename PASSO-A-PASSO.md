@@ -25,3 +25,16 @@ Vive na `main`. Para as equipes escreverem direto, marque só **Restrict deletio
 ## Limite
 
 Um agente que use a sua conta do GitHub tem os seus poderes, inclusive o do passo 6. Para as sessões, continua valendo o hook e a regra: só você faz merge.
+
+## Subir a API no seu computador (Java 21 e Docker)
+
+```sh
+git clone https://github.com/andrericao/Web-s-Book-Backend.git && cd Web-s-Book-Backend
+git checkout feat/leitura
+cp .env.example .env   # DB_URL=jdbc:postgresql://localhost:5432/websbook, DB_USER=websbook, DB_PASSWORD=(qualquer)
+                       # front na web: CORS_ALLOWED_ORIGINS=http://localhost:8081
+docker compose up -d
+./mvnw spring-boot:run
+```
+
+API em `http://localhost:8080/v1`; Swagger em `/v1/swagger-ui.html`. No celular, use o IP do computador.
