@@ -1,9 +1,9 @@
 # Equipe qa
 
-## Tarefa
+## Orquestrador
 
 Aguardando a base do back e do front.
 
-## Perguntas
+## Solicitadas
 
-## Relatório
+## Prontos

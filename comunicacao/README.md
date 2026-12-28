@@ -1,13 +1,36 @@
-# Conversa entre o orquestrador e as equipes
+# Como as equipes se comunicam
 
-Tudo passa por aqui. Cada equipe tem um arquivo: [back](back.md), [front](front.md) e [qa](qa.md).
+Cada equipe é uma sessão de IA trabalhando no próprio repositório. Elas não se falam direto: tudo passa por este repositório de documentação e pelo orquestrador, que não escreve código do produto, só coordena.
 
-| Seção | Quem escreve |
-|---|---|
-| Tarefa | Orquestrador |
-| Perguntas | Equipe (o orquestrador responde logo abaixo) |
-| Relatório | Equipe: o que mudou, o que testou e o que falta, em até 10 linhas |
+## Quem escreve onde
 
-1. A equipe lê o seu arquivo e os documentos que a tarefa citar.
-2. Dúvida vai em "Perguntas". O que só o dono do produto decide, o orquestrador leva até ele.
-3. Ao terminar, a equipe preenche "Relatório". Na conversa, responde só "pronto" ou "há perguntas".
+Cada equipe tem o seu arquivo: [back](back.md), [front](front.md) e [qa](qa.md).
+
+| Seção | Quem escreve | O quê |
+|---|---|---|
+| Orquestrador | Orquestrador | Tarefa, respostas e o "pode rodar" |
+| Solicitadas | Equipe | O que precisa: dúvida ou defeito, com o que viu, a causa provável e onde procurou |
+| Prontos | Equipe | O que terminou, o que testou e o que falta |
+
+O dono do produto decide o que não está definido e é o único que faz merge.
+
+## Como o aviso chega
+
+A conversa é feita de commits neste repositório. **Hoje não há aviso automático:** o dono do produto ou o orquestrador pede à equipe que leia o arquivo dela. Um vigia que acorde as equipes é uma proposta, ainda não construída.
+
+## Exemplo
+
+1. O front acha um defeito na API e escreve em "Solicitadas": o que viu, a causa provável e onde procurou.
+2. O orquestrador lê e registra a tarefa em "Orquestrador" no arquivo do back.
+3. O back corrige, testa, envia a branch e escreve em "Prontos": "pode fazer o merge".
+4. O orquestrador confere se está verde e sem conflito e põe na [lista de merge](merges.md).
+5. O dono faz o merge, e quem pediu é avisado.
+
+## Regras
+
+- A documentação é a fonte da verdade.
+- Antes de perguntar, procure na documentação.
+- Ninguém adivinha: se não está decidido, pergunte, e aquele item fica parado.
+- Silêncio não é "sim".
+- Envie commits só no seu arquivo de equipe e faça `git pull` antes.
+- Este repositório é público: nada de segredos ou dados pessoais.

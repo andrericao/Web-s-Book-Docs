@@ -1,10 +1,10 @@
 # Equipe back
 
-## Tarefa
+## Orquestrador
 
 Entrega 0 (base) em `Web-s-Book-Backend`, na branch `feat/base`. Antes, leia toda a documentação deste repositório. Java 21, Spring Boot 3.5, Maven, DDD, PostgreSQL com Liquibase, Docker Compose, CI, `.env.example`, licenças e hooks. Sem funcionalidades ainda.
 
-## Perguntas
+## Solicitadas
 
 1. O `DB_PORT` precisa entrar na tabela de variáveis do `API.md`. O orquestrador inclui?
 2. Spotless está como **proposta** na arquitetura e ficou de fora. Entra?
@@ -16,7 +16,7 @@ Respostas do orquestrador:
 2. Spotless fica para depois da aprovação do dono do produto.
 3. Pode: CI na `feat/base` está certo.
 
-## Relatório
+## Prontos
 
 - Feito (`feat/base`, `0b37738`): projeto Java 21/Spring Boot 3.5 em DDD, `/v1`, segurança que nega por padrão, CORS, Liquibase vazio, Compose, `.env.example`, AGPL + NOTICE, hooks, README. `main` e `dev` criadas só com um commit vazio; sem merge nem PR.
 - Ajustes após ler a documentação: coleção Postman + Newman no CI, cobertura mínima de 80% (JaCoCo), teste de CORS e envio de dados de uso do Liquibase desligado.
