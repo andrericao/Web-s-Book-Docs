@@ -67,6 +67,10 @@ Um livro colaborativo de experiências de vida, no tom de conversa de bar: quem 
 | Moderador | Trata denúncias |
 | Administrador | Verifica profissionais e configura a plataforma |
 
+**Um só app.** Não há app do profissional nem painel administrativo separado: são usuários com perfis diferentes, e a conta é pública.
+
+O site de documentação será um projeto separado e também público.
+
 ## Requisitos funcionais
 
 O desenho das telas está em [TELAS](TELAS.md).

@@ -16,7 +16,28 @@ O dono do produto decide o que não está definido e é o único que faz merge.
 
 ## Como o aviso chega
 
-A conversa é feita de commits neste repositório. **Hoje não há aviso automático:** o dono do produto ou o orquestrador pede à equipe que leia o arquivo dela. Um vigia que acorde as equipes é uma proposta, ainda não construída.
+A conversa é feita de commits na branch **`docs/conversa`**. Ela recebe commits direto das equipes e não passa por merge.
+
+O [`vigia.py`](../ferramentas/vigia.py) roda no computador do dono do produto e olha essa branch. Sem novidade, não gasta tokens.
+
+| Mudou | Quem é avisado |
+|---|---|
+| "Orquestrador" no arquivo de uma equipe | A equipe |
+| "Solicitadas" ou "Prontos" | O orquestrador |
+
+```
+git clone https://github.com/andrericao/Web-s-Book-Docs.git
+cd Web-s-Book-Docs
+git checkout docs/conversa
+
+# só avisa, sem gastar tokens
+python3 ferramentas/vigia.py
+
+# avisa e abre o Claude Code na pasta de quem precisa ler
+python3 ferramentas/vigia.py --acordar --back ../Web-s-Book-Backend --front ../Web-s-Book-
+```
+
+No Windows, use `python` no lugar de `python3`. A primeira olhada só marca o ponto de partida. O `--acordar` abre uma sessão nova, sem tela, que pode editar arquivos e usar o git; não continua uma conversa que já esteja aberta.
 
 ## Exemplo
 
@@ -32,5 +53,5 @@ A conversa é feita de commits neste repositório. **Hoje não há aviso automá
 - Antes de perguntar, procure na documentação.
 - Ninguém adivinha: se não está decidido, pergunte, e aquele item fica parado.
 - Silêncio não é "sim".
-- Envie commits só no seu arquivo de equipe e faça `git pull` antes.
+- Envie commits só no seu arquivo de equipe, na branch `docs/conversa`, e faça `git pull` antes.
 - Este repositório é público: nada de segredos ou dados pessoais.

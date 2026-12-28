@@ -9,6 +9,7 @@ Vale para os três repositórios.
 | `feat/nome` | Recurso novo | sai de `dev` |
 | `fix/nome` | Correção | sai de `dev` |
 | `docs/nome` | Documentação | sai de `dev` |
+| `docs/conversa` | Conversa das equipes, só no repositório de documentação | commits direto, sem merge |
 
 - **Somente o dono do produto faz merge.** Ninguém mais junta código em `main` ou `dev`, nem envia commits direto para elas.
 - Uma funcionalidade que toca front e back usa o mesmo nome de branch nos dois.
