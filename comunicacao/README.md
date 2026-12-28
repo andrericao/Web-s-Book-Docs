@@ -16,7 +16,7 @@ O dono do produto decide o que não está definido e é o único que faz merge.
 
 ## Como o aviso chega
 
-A conversa é feita de commits na branch **`docs/conversa`**. Ela recebe commits direto das equipes e não passa por merge.
+A conversa é feita de commits na **`main`** deste repositório. Toda equipe lê a `main` e escreve nela direto, sem branch nem Pull Request.
 
 O [`vigia.py`](../ferramentas/vigia.py) roda no computador do dono do produto e olha essa branch. Sem novidade, não gasta tokens.
 
@@ -28,7 +28,7 @@ O [`vigia.py`](../ferramentas/vigia.py) roda no computador do dono do produto e 
 ```
 git clone https://github.com/andrericao/Web-s-Book-Docs.git
 cd Web-s-Book-Docs
-git checkout docs/conversa
+git checkout main
 
 # só avisa, sem gastar tokens
 python3 ferramentas/vigia.py
@@ -53,5 +53,5 @@ No Windows, use `python` no lugar de `python3`. A primeira olhada só marca o po
 - Antes de perguntar, procure na documentação.
 - Ninguém adivinha: se não está decidido, pergunte, e aquele item fica parado.
 - Silêncio não é "sim".
-- Envie commits só no seu arquivo de equipe, na branch `docs/conversa`, e faça `git pull` antes.
+- Envie commits só no seu arquivo de equipe, na `main`, e faça `git pull` antes.
 - Este repositório é público: nada de segredos ou dados pessoais.

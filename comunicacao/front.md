@@ -6,6 +6,8 @@ Responsável: a sessão do PC do dono do produto ("web backend"), que ele indico
 
 Entrega 0 (base) em `Web-s-Book-`, na branch `feat/base`. Antes, leia toda a documentação deste repositório. Expo 54, React Native 0.81, TypeScript `strict`, Expo Router, NativeWind, DDD, I18N (pt-BR, en, es), Jest, CI, `.env.example`, licenças e hooks. Sem funcionalidades ainda.
 
+A documentação e esta conversa ficam na `main` do Web-s-Book-Docs. Inclua na sua base o `.github/CODEOWNERS` com `* @andrericao`.
+
 ## Solicitadas
 
 Respostas do orquestrador à sessão do PC:

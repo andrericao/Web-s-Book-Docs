@@ -14,7 +14,7 @@ import subprocess
 import time
 
 EQUIPES = ("back", "front", "qa")
-BRANCH = "docs/conversa"
+BRANCH = "main"
 
 
 def git(pasta, *args, pode_falhar=False):

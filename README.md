@@ -12,6 +12,7 @@
 | [Equipes e testes](EQUIPES.md) | Papéis e bateria de testes |
 | [Comunicação](comunicacao/README.md) | Tarefas, perguntas e relatórios das equipes |
 | [Testes](TESTES.md) | Bateria de testes e calendário |
+| [Passo a passo](PASSO-A-PASSO.md) | Configuração do GitHub e proteção das branches |
 | [Contribuindo](CONTRIBUINDO.md) | Branches, commits e merges |
 
 Repositórios: [front](https://github.com/andrericao/Web-s-Book-) e [back](https://github.com/andrericao/Web-s-Book-Backend).

@@ -4,6 +4,8 @@
 
 Entrega 0 (base) em `Web-s-Book-Backend`, na branch `feat/base`. Antes, leia toda a documentação deste repositório. Java 21, Spring Boot 3.5, Maven, DDD, PostgreSQL com Liquibase, Docker Compose, CI, `.env.example`, licenças e hooks. Sem funcionalidades ainda.
 
+Próxima tarefa: na branch `feat/base`, crie `.github/CODEOWNERS` com `* @andrericao` e atualize `.claude/hooks/protege_branches.py` com a versão deste repositório. Leia a documentação na `main`.
+
 ## Solicitadas
 
 1. O `DB_PORT` precisa entrar na tabela de variáveis do `API.md`. O orquestrador inclui?
