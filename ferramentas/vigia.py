@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Vigia das caixas de entrada: comunicacao/<quem>/, na main deste repositório.
+"""Vigia da documentação: a cada edição na main, acorda as equipes, que leem só o necessário.
 
   vigia.py --esperar front   para o hook Stop: espera sem gastar tokens e sai com código 2
-                             quando chega mensagem, o que acorda a mesma conversa
+                             quando há commit novo, o que acorda a mesma conversa
   vigia.py --caixa front     mostra o que está na caixa agora e sai
 
+Cada equipe começa os seus commits com "<nome>: " e não é acordada por eles.
 Só lê origin/main: não mexe nos arquivos do clone.
 """
 import argparse
@@ -35,12 +36,22 @@ def caixa(docs, quem):
 
 
 def novas(docs, quem):
-    """Mensagens ainda não avisadas. Cada uma avisa uma vez."""
+    """Linhas sobre o que mudou desde o último aviso, sem contar os próprios commits."""
     marca = docs / ".git" / f"vigia-{quem}"
-    vistas = set(marca.read_text(encoding="utf-8").splitlines()) if marca.exists() else set()
-    atuais = {f"{nome} {versao}": nome for nome, versao in caixa(docs, quem).items()}
-    marca.write_text("\n".join(atuais), encoding="utf-8")
-    return sorted(nome for chave, nome in atuais.items() if chave not in vistas)
+    antes = marca.read_text(encoding="utf-8").strip() if marca.exists() else ""
+    depois = git(docs, "rev-parse", "origin/main").strip()
+    if antes == depois:
+        return []
+    marca.write_text(depois, encoding="utf-8")
+    if not antes:
+        return sorted(caixa(docs, quem))
+    saida = git(docs, "log", "--reverse", "--name-only", "--format=%x00%s", f"{antes}..{depois}")
+    linhas = []
+    for bloco in saida.split("\0")[1:]:
+        assunto, *arquivos = [linha for linha in bloco.splitlines() if linha]
+        if not assunto.lower().startswith(f"{quem}:"):
+            linhas.append(f"{assunto} ({', '.join(arquivos)})")
+    return linhas[-20:]
 
 
 def esperar(docs, quem):
@@ -59,7 +70,7 @@ def esperar(docs, quem):
         except (RuntimeError, OSError, subprocess.TimeoutExpired):
             chegou = []  # sem rede: tenta na próxima
         if chegou:
-            print("Chegou mensagem na sua caixa. Rode git pull em", docs, "e leia:\n- "
+            print("A documentação mudou. Rode git pull em", docs, "e leia só o que for seu:\n- "
                   + "\n- ".join(chegou), file=sys.stderr)
             return 2
         time.sleep(OLHAR)

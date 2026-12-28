@@ -17,7 +17,7 @@ Cada equipe é uma sessão de IA no próprio repositório. Elas não se falam di
 
 ## Vigia
 
-O [`vigia.py`](../ferramentas/vigia.py) roda como hook do Claude Code. Quando a sessão termina de responder, ele fica esperando em segundo plano, sem gastar tokens (olha a cada 20 s e busca no GitHub a cada 2 min). Chegando mensagem, acorda **a mesma conversa**. Cada mensagem avisa uma vez.
+O [`vigia.py`](../ferramentas/vigia.py) roda como hook do Claude Code. Quando a sessão termina de responder, ele fica esperando em segundo plano, sem gastar tokens (olha a cada 20 s e busca no GitHub a cada 2 min). **A cada edição na `main`**, acorda **a mesma conversa** com a lista do que mudou, e a equipe lê só o necessário. Cada edição avisa uma vez, e ninguém é acordado pelos próprios commits.
 
 Com os clones lado a lado, cada equipe põe no `.claude/settings.local.json` do seu repositório, trocando `front` pelo seu nome:
 
@@ -36,7 +36,8 @@ No Windows, use `python`. O orquestrador, neste repositório, usa o caminho `fer
 
 O maior custo de acordar é reler a própria conversa.
 
-- Não acorde quem não precisa: aviso de andamento não vira mensagem.
+- Junte as alterações em um commit só: cada commit na `main` acorda as equipes.
+- Se a mudança não for sua, não faça nada nem responda.
 - Leia só as mensagens avisadas e o que elas citam.
 - Testes pesados em segundo plano; leia só o resumo do erro.
 - Não repita no chat o que já foi escrito aqui.
@@ -47,5 +48,5 @@ O maior custo de acordar é reler a própria conversa.
 - A documentação é a fonte da verdade. Procure nela antes de perguntar.
 - Ninguém adivinha: se não está decidido, pergunte, e aquele item fica parado.
 - Silêncio não é "sim".
-- Escreva direto na `main`. No commit, cite os arquivos (nunca `git commit -a`). Push recusado: `git pull --rebase --autostash` e envie de novo.
+- Escreva direto na `main`. Comece o commit com o seu nome: `back: ...`, `front: ...`, `qa: ...` ou `orquestrador: ...`. No commit, cite os arquivos (nunca `git commit -a`). Push recusado: `git pull --rebase --autostash` e envie de novo.
 - Este repositório é público: nada de segredos ou dados pessoais.
