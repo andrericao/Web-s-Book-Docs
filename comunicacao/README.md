@@ -15,6 +15,12 @@ Cada equipe é uma sessão de IA no próprio repositório. Elas não se falam di
 - Para mudar de ideia ou completar, crie outra mensagem. Não vá emendando um texto longo.
 - O que está esperando merge fica em [merges.md](merges.md).
 
+## Onde as equipes leem
+
+- A documentação **não entra no projeto das equipes**: nada de cópia, submódulo ou pasta dentro do front ou do back.
+- Hoje elas leem pelo caminho local, `../Web-s-Book-Docs`, um clone separado ao lado do projeto. Para a sessão poder ler fora da própria pasta: `/add-dir ../Web-s-Book-Docs`.
+- Depois, as páginas serão publicadas na Cloudflare, no projeto separado do site de docs, e a leitura poderá ser por lá. As respostas continuam sendo commits.
+
 ## Vigia
 
 O [`vigia.py`](../ferramentas/vigia.py) roda como hook do Claude Code. Quando a sessão termina de responder, ele fica esperando em segundo plano, sem gastar tokens (olha a cada 20 s e busca no GitHub a cada 2 min). **A cada edição na `main`**, acorda **a mesma conversa** com a lista do que mudou, e a equipe lê só o necessário. Cada edição avisa uma vez, e ninguém é acordado pelos próprios commits.
