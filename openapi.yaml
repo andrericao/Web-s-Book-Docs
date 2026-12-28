@@ -1,0 +1,1532 @@
+openapi: 3.0.3
+info:
+  title: Web's Book API
+  version: 0.1.0
+  description: Contrato entre front e back. Ver API.md.
+  license:
+    name: CC BY 4.0
+    url: https://creativecommons.org/licenses/by/4.0/
+servers:
+- url: http://localhost:8080/v1
+  description: Local
+- url: https://api.seudominio/v1
+  description: Produção
+security:
+- bearer: []
+paths:
+  /auth/register:
+    post:
+      tags:
+      - Identidade
+      summary: Criar conta
+      operationId: postAuthRegister
+      responses:
+        '201':
+          description: OK
+        default:
+          description: Erro
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problema'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Cadastro'
+      security: []
+  /auth/login:
+    post:
+      tags:
+      - Identidade
+      summary: Entrar
+      operationId: postAuthLogin
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Sessao'
+        default:
+          description: Erro
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problema'
+      parameters:
+      - name: X-Client
+        in: header
+        required: true
+        schema:
+          type: string
+          enum:
+          - web
+          - mobile
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Login'
+      security: []
+  /auth/refresh:
+    post:
+      tags:
+      - Identidade
+      summary: Renovar sessão
+      operationId: postAuthRefresh
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Sessao'
+        default:
+          description: Erro
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problema'
+      parameters:
+      - name: X-Client
+        in: header
+        required: true
+        schema:
+          type: string
+          enum:
+          - web
+          - mobile
+      - name: X-Requested-With
+        in: header
+        description: Obrigatório na web (cookie)
+        schema:
+          type: string
+          enum:
+          - websbook
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Refresh'
+      security: []
+  /auth/logout:
+    post:
+      tags:
+      - Identidade
+      summary: Sair
+      operationId: postAuthLogout
+      responses:
+        '204':
+          description: OK
+        default:
+          description: Erro
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problema'
+      parameters:
+      - name: X-Client
+        in: header
+        required: true
+        schema:
+          type: string
+          enum:
+          - web
+          - mobile
+      - name: X-Requested-With
+        in: header
+        description: Obrigatório na web (cookie)
+        schema:
+          type: string
+          enum:
+          - websbook
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Refresh'
+      security: []
+  /me:
+    get:
+      tags:
+      - Identidade
+      summary: Meus dados
+      operationId: getMe
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Usuario'
+        default:
+          description: Erro
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problema'
+    delete:
+      tags:
+      - Identidade
+      summary: Excluir conta
+      operationId: deleteMe
+      responses:
+        '204':
+          description: OK
+        default:
+          description: Erro
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problema'
+  /partes:
+    get:
+      tags:
+      - Acervo
+      summary: Temas do livro
+      operationId: getPartes
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Parte'
+        default:
+          description: Erro
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problema'
+      security: []
+  /partes/{tema}/capitulos:
+    get:
+      tags:
+      - Acervo
+      summary: Sumário do tema
+      operationId: getPartesTemaCapitulos
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Capitulo'
+        default:
+          description: Erro
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problema'
+      parameters:
+      - name: tema
+        in: path
+        required: true
+        schema:
+          type: string
+          enum:
+          - dinheiro
+          - carreira
+          - familia
+          - relacionamentos
+          - saude-emocional
+          - estudos
+      security: []
+  /experiencias:
+    get:
+      tags:
+      - Acervo
+      summary: Listar e buscar
+      operationId: getExperiencias
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginaExperienciaResumo'
+        default:
+          description: Erro
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problema'
+      parameters:
+      - name: q
+        in: query
+        schema:
+          type: string
+      - name: tema
+        in: query
+        schema:
+          type: string
+          enum:
+          - dinheiro
+          - carreira
+          - familia
+          - relacionamentos
+          - saude-emocional
+          - estudos
+      - name: capituloId
+        in: query
+        schema:
+          type: string
+          format: uuid
+      - name: page
+        in: query
+        schema:
+          type: integer
+      - name: size
+        in: query
+        schema:
+          type: integer
+      security: []
+    post:
+      tags:
+      - Acervo
+      summary: Publicar
+      operationId: postExperiencias
+      responses:
+        '201':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Experiencia'
+        default:
+          description: Erro
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problema'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ExperienciaNova'
+  /experiencias/{id}:
+    get:
+      tags:
+      - Acervo
+      summary: Ler (token opcional)
+      operationId: getExperienciasId
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Experiencia'
+        default:
+          description: Erro
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problema'
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      security: []
+    put:
+      tags:
+      - Acervo
+      summary: Autor altera o próprio texto
+      operationId: putExperienciasId
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Experiencia'
+        default:
+          description: Erro
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problema'
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ExperienciaNova'
+  /experiencias/{id}/revisoes:
+    get:
+      tags:
+      - Acervo
+      summary: Histórico
+      operationId: getExperienciasIdRevisoes
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Revisao'
+        default:
+          description: Erro
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problema'
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      security: []
+  /experiencias/{id}/retificacoes:
+    post:
+      tags:
+      - Acervo
+      summary: Revisor corrige ou sugere
+      operationId: postExperienciasIdRetificacoes
+      responses:
+        '201':
+          description: OK
+        default:
+          description: Erro
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problema'
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Retificacao'
+  /retificacoes/{id}/aprovacao:
+    post:
+      tags:
+      - Acervo
+      summary: Autor aprova sugestão
+      operationId: postRetificacoesIdAprovacao
+      responses:
+        '204':
+          description: OK
+        default:
+          description: Erro
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problema'
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+  /retificacoes/{id}:
+    delete:
+      tags:
+      - Acervo
+      summary: Autor recusa sugestão
+      operationId: deleteRetificacoesId
+      responses:
+        '204':
+          description: OK
+        default:
+          description: Erro
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problema'
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+  /experiencias/{id}/avaliacao:
+    put:
+      tags:
+      - Confiança
+      summary: Dar estrelas
+      operationId: putExperienciasIdAvaliacao
+      responses:
+        '204':
+          description: OK
+        default:
+          description: Erro
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problema'
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Estrelas'
+  /experiencias/{id}/assinatura:
+    put:
+      tags:
+      - Confiança
+      summary: Assino embaixo
+      operationId: putExperienciasIdAssinatura
+      responses:
+        '204':
+          description: OK
+        default:
+          description: Erro
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problema'
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+    delete:
+      tags:
+      - Confiança
+      summary: Retirar assinatura
+      operationId: deleteExperienciasIdAssinatura
+      responses:
+        '204':
+          description: OK
+        default:
+          description: Erro
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problema'
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+  /experiencias/{id}/relatos:
+    post:
+      tags:
+      - Confiança
+      summary: Três olhares
+      operationId: postExperienciasIdRelatos
+      responses:
+        '201':
+          description: OK
+        default:
+          description: Erro
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problema'
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Relato'
+  /experiencias/{id}/comentarios:
+    get:
+      tags:
+      - Mentoria
+      summary: Comentários
+      operationId: getExperienciasIdComentarios
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginaComentario'
+        default:
+          description: Erro
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problema'
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      - name: page
+        in: query
+        schema:
+          type: integer
+      - name: size
+        in: query
+        schema:
+          type: integer
+      security: []
+    post:
+      tags:
+      - Mentoria
+      summary: Comentar
+      operationId: postExperienciasIdComentarios
+      responses:
+        '201':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Comentario'
+        default:
+          description: Erro
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problema'
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TextoNovo'
+  /perguntas:
+    get:
+      tags:
+      - Mentoria
+      summary: Perguntas
+      operationId: getPerguntas
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginaPergunta'
+        default:
+          description: Erro
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problema'
+      parameters:
+      - name: tema
+        in: query
+        schema:
+          type: string
+          enum:
+          - dinheiro
+          - carreira
+          - familia
+          - relacionamentos
+          - saude-emocional
+          - estudos
+      - name: page
+        in: query
+        schema:
+          type: integer
+      - name: size
+        in: query
+        schema:
+          type: integer
+      security: []
+    post:
+      tags:
+      - Mentoria
+      summary: Perguntar
+      operationId: postPerguntas
+      responses:
+        '201':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Pergunta'
+        default:
+          description: Erro
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problema'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PerguntaNova'
+  /perguntas/{id}/respostas:
+    get:
+      tags:
+      - Mentoria
+      summary: Respostas
+      operationId: getPerguntasIdRespostas
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginaComentario'
+        default:
+          description: Erro
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problema'
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      - name: page
+        in: query
+        schema:
+          type: integer
+      - name: size
+        in: query
+        schema:
+          type: integer
+      security: []
+    post:
+      tags:
+      - Mentoria
+      summary: Responder
+      operationId: postPerguntasIdRespostas
+      responses:
+        '201':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Comentario'
+        default:
+          description: Erro
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problema'
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TextoNovo'
+  /experiencias/{id}/destaques-populares:
+    get:
+      tags:
+      - Leitura
+      summary: Destaques de outras pessoas
+      operationId: getExperienciasIdDestaquesPopulares
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/DestaquePopular'
+        default:
+          description: Erro
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problema'
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      security: []
+  /leitura/salvos:
+    get:
+      tags:
+      - Leitura
+      summary: Destaques e páginas marcadas
+      operationId: getLeituraSalvos
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Salvos'
+        default:
+          description: Erro
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problema'
+  /leitura/destaques:
+    put:
+      tags:
+      - Leitura
+      summary: Criar ou mudar destaque
+      operationId: putLeituraDestaques
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Destaque'
+        default:
+          description: Erro
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problema'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Destaque'
+  /leitura/destaques/{id}:
+    delete:
+      tags:
+      - Leitura
+      summary: Remover destaque
+      operationId: deleteLeituraDestaquesId
+      responses:
+        '204':
+          description: OK
+        default:
+          description: Erro
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problema'
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+  /leitura/marcadores:
+    put:
+      tags:
+      - Leitura
+      summary: Marcar página
+      operationId: putLeituraMarcadores
+      responses:
+        '204':
+          description: OK
+        default:
+          description: Erro
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problema'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Marcador'
+  /leitura/marcadores/{id}:
+    delete:
+      tags:
+      - Leitura
+      summary: Desmarcar (id da experiência)
+      operationId: deleteLeituraMarcadoresId
+      responses:
+        '204':
+          description: OK
+        default:
+          description: Erro
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problema'
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+  /denuncias:
+    post:
+      tags:
+      - Moderação
+      summary: Denunciar
+      operationId: postDenuncias
+      responses:
+        '201':
+          description: OK
+        default:
+          description: Erro
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problema'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Denuncia'
+  /moderacao/denuncias:
+    get:
+      tags:
+      - Moderação
+      summary: Fila (moderador)
+      operationId: getModeracaoDenuncias
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginaDenuncia'
+        default:
+          description: Erro
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problema'
+      parameters:
+      - name: page
+        in: query
+        schema:
+          type: integer
+      - name: size
+        in: query
+        schema:
+          type: integer
+components:
+  securitySchemes:
+    bearer:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  schemas:
+    Problema:
+      type: object
+      properties:
+        status:
+          type: integer
+        title:
+          type: string
+        code:
+          type: string
+        errors:
+          type: array
+          items:
+            type: object
+            properties:
+              campo:
+                type: string
+              code:
+                type: string
+      required:
+      - status
+      - code
+    Tema:
+      type: string
+      enum:
+      - dinheiro
+      - carreira
+      - familia
+      - relacionamentos
+      - saude-emocional
+      - estudos
+    Autor:
+      type: object
+      properties:
+        anonimo:
+          type: boolean
+        id:
+          type: string
+          format: uuid
+        nome:
+          type: string
+      required:
+      - anonimo
+    Cadastro:
+      type: object
+      properties:
+        nome:
+          type: string
+        email:
+          type: string
+          format: email
+        senha:
+          type: string
+          minLength: 10
+          format: password
+        dataNascimento:
+          type: string
+          format: date
+        emailResponsavel:
+          type: string
+          format: email
+      required:
+      - nome
+      - email
+      - senha
+      - dataNascimento
+    Login:
+      type: object
+      properties:
+        email:
+          type: string
+          format: email
+        senha:
+          type: string
+          format: password
+        totp:
+          type: string
+      required:
+      - email
+      - senha
+    Sessao:
+      type: object
+      properties:
+        accessToken:
+          type: string
+        expiraEm:
+          type: string
+          format: date-time
+        refreshToken:
+          type: string
+          description: Só quando X-Client é mobile
+      required:
+      - accessToken
+      - expiraEm
+    Refresh:
+      type: object
+      properties:
+        refreshToken:
+          type: string
+          description: Só no celular
+    Usuario:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        nome:
+          type: string
+        papeis:
+          type: array
+          items:
+            type: string
+            enum:
+            - LEITOR
+            - AUTOR
+            - REVISOR
+            - PROFISSIONAL
+            - MODERADOR
+            - ADMINISTRADOR
+        menor:
+          type: boolean
+      required:
+      - id
+      - nome
+      - papeis
+      - menor
+    Parte:
+      type: object
+      properties:
+        tema:
+          type: string
+          enum:
+          - dinheiro
+          - carreira
+          - familia
+          - relacionamentos
+          - saude-emocional
+          - estudos
+        nome:
+          type: string
+        disponivel:
+          type: boolean
+      required:
+      - tema
+      - nome
+      - disponivel
+    Capitulo:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        tema:
+          type: string
+          enum:
+          - dinheiro
+          - carreira
+          - familia
+          - relacionamentos
+          - saude-emocional
+          - estudos
+        titulo:
+          type: string
+        totalExperiencias:
+          type: integer
+      required:
+      - id
+      - tema
+      - titulo
+    ExperienciaNova:
+      type: object
+      properties:
+        capituloId:
+          type: string
+          format: uuid
+        titulo:
+          type: string
+        historia:
+          type: string
+        ensinamentos:
+          type: string
+        licao:
+          type: string
+        anonimo:
+          type: boolean
+        idioma:
+          type: string
+          enum:
+          - pt-BR
+          - en
+          - es
+      required:
+      - capituloId
+      - titulo
+      - historia
+      - licao
+      - idioma
+    ExperienciaResumo:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        tema:
+          type: string
+          enum:
+          - dinheiro
+          - carreira
+          - familia
+          - relacionamentos
+          - saude-emocional
+          - estudos
+        capituloId:
+          type: string
+          format: uuid
+        titulo:
+          type: string
+        licao:
+          type: string
+        autor:
+          $ref: '#/components/schemas/Autor'
+        selos:
+          type: array
+          items:
+            type: string
+            enum:
+            - VIVENCIA
+            - TESTADO
+            - VALIDADO
+            - CONSENSO
+            - CONTESTADO
+        publicadaEm:
+          type: string
+          format: date-time
+      required:
+      - id
+      - tema
+      - titulo
+      - autor
+      - selos
+    Experiencia:
+      allOf:
+      - $ref: '#/components/schemas/ExperienciaResumo'
+      - type: object
+        properties:
+          revisaoId:
+            type: string
+            format: uuid
+          historia:
+            type: string
+          ensinamentos:
+            type: string
+          idioma:
+            type: string
+          numeros:
+            $ref: '#/components/schemas/Numeros'
+          minha:
+            $ref: '#/components/schemas/MinhaInteracao'
+        required:
+        - revisaoId
+        - historia
+        - numeros
+    Numeros:
+      type: object
+      properties:
+        visualizacoes:
+          type: integer
+        mediaEstrelas:
+          type: number
+        assinaturas:
+          type: integer
+        comentarios:
+          type: integer
+    MinhaInteracao:
+      type: object
+      properties:
+        estrelas:
+          type: integer
+        assinou:
+          type: boolean
+    Revisao:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        criadaEm:
+          type: string
+          format: date-time
+        por:
+          $ref: '#/components/schemas/Autor'
+        tipo:
+          type: string
+          enum:
+          - AUTOR
+          - RETIFICACAO
+    Retificacao:
+      type: object
+      properties:
+        revisaoId:
+          type: string
+          format: uuid
+        historia:
+          type: string
+        ensinamentos:
+          type: string
+        licao:
+          type: string
+        alteraSentido:
+          type: boolean
+      required:
+      - revisaoId
+      - alteraSentido
+    Estrelas:
+      type: object
+      properties:
+        estrelas:
+          type: integer
+          minimum: 1
+          maximum: 5
+      required:
+      - estrelas
+    TextoNovo:
+      type: object
+      properties:
+        texto:
+          type: string
+        anonimo:
+          type: boolean
+      required:
+      - texto
+    Comentario:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        autor:
+          $ref: '#/components/schemas/Autor'
+        texto:
+          type: string
+        criadoEm:
+          type: string
+          format: date-time
+      required:
+      - id
+      - autor
+      - texto
+    Relato:
+      type: object
+      properties:
+        olhar:
+          type: string
+          enum:
+          - VIVEU
+          - SEGUIU
+          - AREA
+        texto:
+          type: string
+        fontes:
+          type: array
+          items:
+            type: string
+            format: uri
+      required:
+      - olhar
+      - texto
+    Destaque:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        experienciaId:
+          type: string
+          format: uuid
+        revisaoId:
+          type: string
+          format: uuid
+        inicio:
+          type: integer
+        fim:
+          type: integer
+        cor:
+          type: string
+          enum:
+          - azul
+          - rosa
+          - laranja
+          - amarelo
+          - verde
+      required:
+      - experienciaId
+      - revisaoId
+      - inicio
+      - fim
+      - cor
+    DestaquePopular:
+      type: object
+      properties:
+        revisaoId:
+          type: string
+          format: uuid
+        inicio:
+          type: integer
+        fim:
+          type: integer
+        pessoas:
+          type: integer
+    Marcador:
+      type: object
+      properties:
+        experienciaId:
+          type: string
+          format: uuid
+        revisaoId:
+          type: string
+          format: uuid
+        posicao:
+          type: integer
+      required:
+      - experienciaId
+      - revisaoId
+      - posicao
+    Salvos:
+      type: object
+      properties:
+        destaques:
+          type: array
+          items:
+            $ref: '#/components/schemas/Destaque'
+        marcadores:
+          type: array
+          items:
+            $ref: '#/components/schemas/Marcador'
+    Pergunta:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        tema:
+          type: string
+          enum:
+          - dinheiro
+          - carreira
+          - familia
+          - relacionamentos
+          - saude-emocional
+          - estudos
+        autor:
+          $ref: '#/components/schemas/Autor'
+        texto:
+          type: string
+        respostas:
+          type: integer
+        criadaEm:
+          type: string
+          format: date-time
+    PerguntaNova:
+      type: object
+      properties:
+        tema:
+          type: string
+          enum:
+          - dinheiro
+          - carreira
+          - familia
+          - relacionamentos
+          - saude-emocional
+          - estudos
+        texto:
+          type: string
+        anonimo:
+          type: boolean
+      required:
+      - tema
+      - texto
+    Denuncia:
+      type: object
+      properties:
+        alvoTipo:
+          type: string
+          enum:
+          - EXPERIENCIA
+          - COMENTARIO
+          - PERGUNTA
+          - RESPOSTA
+        alvoId:
+          type: string
+          format: uuid
+        motivo:
+          type: string
+      required:
+      - alvoTipo
+      - alvoId
+      - motivo
+    PaginaExperienciaResumo:
+      type: object
+      properties:
+        itens:
+          type: array
+          items:
+            $ref: '#/components/schemas/ExperienciaResumo'
+        pagina:
+          type: integer
+        tamanho:
+          type: integer
+        total:
+          type: integer
+      required:
+      - itens
+      - pagina
+      - tamanho
+      - total
+    PaginaComentario:
+      type: object
+      properties:
+        itens:
+          type: array
+          items:
+            $ref: '#/components/schemas/Comentario'
+        pagina:
+          type: integer
+        tamanho:
+          type: integer
+        total:
+          type: integer
+      required:
+      - itens
+      - pagina
+      - tamanho
+      - total
+    PaginaPergunta:
+      type: object
+      properties:
+        itens:
+          type: array
+          items:
+            $ref: '#/components/schemas/Pergunta'
+        pagina:
+          type: integer
+        tamanho:
+          type: integer
+        total:
+          type: integer
+      required:
+      - itens
+      - pagina
+      - tamanho
+      - total
+    PaginaDenuncia:
+      type: object
+      properties:
+        itens:
+          type: array
+          items:
+            $ref: '#/components/schemas/Denuncia'
+        pagina:
+          type: integer
+        tamanho:
+          type: integer
+        total:
+          type: integer
+      required:
+      - itens
+      - pagina
+      - tamanho
+      - total
