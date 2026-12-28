@@ -1,57 +1,51 @@
 # Como as equipes se comunicam
 
-Cada equipe é uma sessão de IA trabalhando no próprio repositório. Elas não se falam direto: tudo passa por este repositório de documentação e pelo orquestrador, que não escreve código do produto, só coordena.
+Cada equipe é uma sessão de IA no próprio repositório. Elas não se falam direto: tudo passa por este repositório e pelo orquestrador, que não escreve código do produto, só coordena. O dono do produto decide o que não está definido e é o único que faz merge no front e no back.
 
-## Quem escreve onde
+## Caixas de entrada
 
-Cada equipe tem o seu arquivo: [back](back.md), [front](front.md) e [qa](qa.md).
-
-| Seção | Quem escreve | O quê |
+| Caixa | Quem escreve | Quem lê |
 |---|---|---|
-| Orquestrador | Orquestrador | Tarefa, respostas e o "pode rodar" |
-| Solicitadas | Equipe | O que precisa: dúvida ou defeito, com o que viu, a causa provável e onde procurou |
-| Prontos | Equipe | O que terminou, o que testou e o que falta |
+| [`back/`](back), [`front/`](front), [`qa/`](qa) | Orquestrador | A equipe |
+| [`orquestrador/`](orquestrador) | Equipes | Orquestrador |
 
-O dono do produto decide o que não está definido e é o único que faz merge.
+- **Uma mensagem por arquivo**, pequeno: `AAAA-MM-DD-NN-assunto.md`. Nas mensagens ao orquestrador, ponha a equipe no nome: `2026-12-28-01-front-base-pronta.md`.
+- A equipe escreve o que precisa (o que viu, a causa provável, onde procurou) ou o que terminou (o que testou e o que falta).
+- **Resolvido, apague a mensagem.** O que precisa durar vai para os documentos do produto.
+- Para mudar de ideia ou completar, crie outra mensagem. Não vá emendando um texto longo.
+- O que está esperando merge fica em [merges.md](merges.md).
 
-## Como o aviso chega
+## Vigia
 
-A conversa é feita de commits na **`main`** deste repositório. Toda equipe lê a `main` e escreve nela direto, sem branch nem Pull Request.
+O [`vigia.py`](../ferramentas/vigia.py) roda como hook do Claude Code. Quando a sessão termina de responder, ele fica esperando em segundo plano, sem gastar tokens (olha a cada 20 s e busca no GitHub a cada 2 min). Chegando mensagem, acorda **a mesma conversa**. Cada mensagem avisa uma vez.
 
-O [`vigia.py`](../ferramentas/vigia.py) roda no computador do dono do produto e olha essa branch. Sem novidade, não gasta tokens.
+Com os clones lado a lado, cada equipe põe no `.claude/settings.local.json` do seu repositório, trocando `front` pelo seu nome:
 
-| Mudou | Quem é avisado |
-|---|---|
-| "Orquestrador" no arquivo de uma equipe | A equipe |
-| "Solicitadas" ou "Prontos" | O orquestrador |
-
-```
-git clone https://github.com/andrericao/Web-s-Book-Docs.git
-cd Web-s-Book-Docs
-git checkout main
-
-# só avisa, sem gastar tokens
-python3 ferramentas/vigia.py
-
-# avisa e abre o Claude Code na pasta de quem precisa ler
-python3 ferramentas/vigia.py --acordar --back ../Web-s-Book-Backend --front ../Web-s-Book-
+```json
+{ "hooks": {
+  "Stop": [ { "hooks": [ { "type": "command", "asyncRewake": true, "timeout": 86400,
+    "command": "python3 ../Web-s-Book-Docs/ferramentas/vigia.py --esperar front" } ] } ],
+  "SessionStart": [ { "hooks": [ { "type": "command",
+    "command": "python3 ../Web-s-Book-Docs/ferramentas/vigia.py --caixa front" } ] } ]
+} }
 ```
 
-No Windows, use `python` no lugar de `python3`. A primeira olhada só marca o ponto de partida. O `--acordar` abre uma sessão nova, sem tela, que pode editar arquivos e usar o git; não continua uma conversa que já esteja aberta.
+No Windows, use `python`. O orquestrador, neste repositório, usa o caminho `ferramentas/vigia.py` e o nome `orquestrador`. O `--caixa` mostra, ao abrir a sessão, o que chegou enquanto ela estava fechada.
 
-## Exemplo
+## Gastar poucos tokens
 
-1. O front acha um defeito na API e escreve em "Solicitadas": o que viu, a causa provável e onde procurou.
-2. O orquestrador lê e registra a tarefa em "Orquestrador" no arquivo do back.
-3. O back corrige, testa, envia a branch e escreve em "Prontos": "pode fazer o merge".
-4. O orquestrador confere se está verde e sem conflito e põe na [lista de merge](merges.md).
-5. O dono faz o merge, e quem pediu é avisado.
+O maior custo de acordar é reler a própria conversa.
+
+- Não acorde quem não precisa: aviso de andamento não vira mensagem.
+- Leia só as mensagens avisadas e o que elas citam.
+- Testes pesados em segundo plano; leia só o resumo do erro.
+- Não repita no chat o que já foi escrito aqui.
+- Entre uma entrega e outra, use `/compact` ou comece uma conversa nova.
 
 ## Regras
 
-- A documentação é a fonte da verdade.
-- Antes de perguntar, procure na documentação.
+- A documentação é a fonte da verdade. Procure nela antes de perguntar.
 - Ninguém adivinha: se não está decidido, pergunte, e aquele item fica parado.
 - Silêncio não é "sim".
-- Envie commits só no seu arquivo de equipe, na `main`, e faça `git pull` antes.
+- Escreva direto na `main`. No commit, cite os arquivos (nunca `git commit -a`). Push recusado: `git pull --rebase --autostash` e envie de novo.
 - Este repositório é público: nada de segredos ou dados pessoais.

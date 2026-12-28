@@ -24,7 +24,7 @@ Como economizar:
 
 - Os hooks são scripts comuns: não gastam tokens quando não têm o que dizer.
 - Uma equipe por vez; em paralelo só quando você pedir.
-- Orquestrador e equipes conversam pelos arquivos de [`comunicacao/`](comunicacao/README.md), não por mensagens longas.
+- Orquestrador e equipes conversam pelas caixas de [`comunicacao/`](comunicacao/README.md), não por mensagens longas.
 - Cada agente lê só o necessário. A qualidade usa o modelo mais barato.
 - Lint e testes completos rodam no GitHub Actions, sem gastar tokens.
 

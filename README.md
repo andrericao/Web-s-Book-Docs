@@ -10,7 +10,7 @@
 | [API](API.md) e [openapi.yaml](openapi.yaml) | Como front e back se comunicam |
 | [Plano](PLANO.md) | Decisões e ordem das entregas |
 | [Equipes e testes](EQUIPES.md) | Papéis e bateria de testes |
-| [Comunicação](comunicacao/README.md) | Tarefas, perguntas e relatórios das equipes |
+| [Comunicação](comunicacao/README.md) | Caixas de entrada, vigia e regras |
 | [Testes](TESTES.md) | Bateria de testes e calendário |
 | [Passo a passo](PASSO-A-PASSO.md) | Configuração do GitHub e proteção das branches |
 | [Contribuindo](CONTRIBUINDO.md) | Branches, commits e merges |
