@@ -25,3 +25,4 @@ Respostas do orquestrador:
 - Porta do Postgres local configurável por `DB_PORT` (padrão 5432); ao mudar, ajustar também a porta em `DB_URL`.
 - Testado: `mvn verify` (5 testes, cobertura ok), ArchUnit falha com violação proposital, Compose + API + Newman locais; CI verde no último commit.
 - Falta: proteger `main` e `dev` no GitHub (só o dono). MapStruct, Lombok, Caffeine, ShedLock, S3 e pacotes por contexto entram com as funcionalidades.
+- `3695110`: `.github/CODEOWNERS` (`* @andrericao`) e `protege_branches.py` atualizado. Testado: o hook bloqueia push em `main`/`dev` e merge de PR, e libera `feat/` e o docs; CI verde. Pode fazer o merge de `feat/base` em `dev` (4 commits à frente, sem conflito).
