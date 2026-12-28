@@ -10,12 +10,29 @@
 | Equipe front | Telas, DDD no front, I18N, acessibilidade, Jest | `Web-s-Book-` |
 | Equipe de qualidade | Selenium, Maestro e critérios de aceite | `Web-s-Book-` |
 
-As equipes são agentes do Claude, abertos a cada entrega com uma tarefa fechada.
+As equipes são agentes do Claude, em [`.claude/agents`](.claude/agents), ativados por hooks. **Prioridade: gastar o mínimo de tokens.**
+
+## Ativação por hooks
+
+| Hook | Quando roda | O que faz | Onde |
+|---|---|---|---|
+| [`equipe.py`](.claude/hooks/equipe.py) | A cada pedido | Se começar com `back:`, `front:` ou `qa:`, aciona só essa equipe | Este repositório |
+| [`protege_branches.py`](.claude/hooks/protege_branches.py) | Antes de um comando | Barra merge e push em `main` e `dev` | Este, front e back |
+| [`testa.py`](.claude/hooks/testa.py) | Fim do turno | Roda os testes; só fala se falharem | Front e back (entrega 0) |
+
+Como economizar:
+
+- Os hooks são scripts comuns: não gastam tokens quando não têm o que dizer.
+- Uma equipe por vez; em paralelo só quando você pedir.
+- Cada agente lê só o necessário e responde em até 10 linhas. A qualidade usa o modelo mais barato.
+- Lint e testes completos rodam no GitHub Actions, sem gastar tokens.
+
+Exemplo de pedido: `back: criar o login`.
 
 ## Fluxo de cada funcionalidade
 
 1. O orquestrador escreve a história, os critérios de aceite e atualiza o contrato (`openapi.yaml`).
-2. Back, front e qualidade trabalham em paralelo, a partir do contrato.
+2. Cada equipe é acionada na sua vez, a partir do contrato.
 3. O orquestrador integra, roda os testes e revisa.
 4. Envia a branch e abre um Pull Request por repositório, para `dev`, quando você pedir.
 5. Só você faz merge, em `dev` e em `main`.
