@@ -10,6 +10,7 @@
 | [API](API.md) e [openapi.yaml](openapi.yaml) | Como front e back se comunicam |
 | [Plano](PLANO.md) | Decisões e ordem das entregas |
 | [Equipes e testes](EQUIPES.md) | Papéis e bateria de testes |
+| [Comunicação](comunicacao/README.md) | Tarefas, perguntas e relatórios das equipes |
 | [Contribuindo](CONTRIBUINDO.md) | Branches, commits e merges |
 
 Repositórios: [front](https://github.com/andrericao/Web-s-Book-) e [back](https://github.com/andrericao/Web-s-Book-Backend).

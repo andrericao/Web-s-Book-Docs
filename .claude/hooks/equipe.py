@@ -9,5 +9,5 @@ pedido = json.load(sys.stdin).get("prompt", "")
 achado = re.match(r"\s*(%s)\s*:" % "|".join(EQUIPES), pedido, re.IGNORECASE)
 if achado:
     nome = achado.group(1).lower()
-    print(f"Delegue esta tarefa ao subagente '{nome}', passando só o pedido e os caminhos "
-          "de que ele precisa. Ao voltar, resuma o resultado em até 5 linhas.")
+    print(f"Escreva a tarefa em comunicacao/{nome}.md e acione o subagente '{nome}' só com o caminho "
+          "desse arquivo. Ao voltar, leia o relatório lá.")
