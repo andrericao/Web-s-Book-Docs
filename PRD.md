@@ -71,6 +71,8 @@ Um livro colaborativo de experiências de vida, no tom de conversa de bar: quem 
 
 O site de documentação será um projeto separado e também público.
 
+**Histórias de exemplo** vão para a produção, identificadas como exemplo. O dono do produto decide quando há histórias reais suficientes para retirá-las.
+
 ## Requisitos funcionais
 
 O desenho das telas está em [TELAS](TELAS.md).
