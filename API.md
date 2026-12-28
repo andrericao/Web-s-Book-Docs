@@ -20,6 +20,7 @@ Os repositórios são públicos. Só os nomes ficam no código, em um `.env.exam
 | Front | `EXPO_PUBLIC_API_URL` | Endereço da API. Tudo que começa com `EXPO_PUBLIC_` é visível ao usuário: nunca pôr segredo |
 | Front | `EXPO_PUBLIC_SENTRY_DSN` | Monitoramento |
 | Back | `DB_URL`, `DB_USER`, `DB_PASSWORD` | PostgreSQL |
+| Back | `DB_PORT` | Porta do Postgres local no Docker Compose (padrão 5432); ajustar junto a porta em `DB_URL` |
 | Back | `JWT_PRIVATE_KEY`, `JWT_PUBLIC_KEY` | Par RSA |
 | Back | `CORS_ALLOWED_ORIGINS` | Origens do front, sem `*` |
 | Back | `S3_ENDPOINT`, `S3_BUCKET`, `S3_ACCESS_KEY`, `S3_SECRET_KEY` | Arquivos |
